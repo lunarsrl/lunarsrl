@@ -1,9 +1,14 @@
+body {
+    height: 100vh;
+    width: 100%;
+}
 #MusicBox {
     background-color: #ffc93f;
     margin-right: 0;
     width: 35%;
     transition: 1s;
     box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+
 }
 
 #HeaderArea {
@@ -48,12 +53,28 @@
     text-decoration-color: red;
 }
 
+@keyframes blink {
+    0% {
+        background-color: red;
+        background-color: white;
+    }
+    50% {
+        background-color: black;
+        color: white;
+    }
+    100% {
+        background-color: red;
+        color: white;
+    }
+}
+
 #Main {
     display: flex;
     justify-content: center;
 }
 
 #canvas {
+    background-color: black;
     position: fixed;
     top: 0;
     left: 0;

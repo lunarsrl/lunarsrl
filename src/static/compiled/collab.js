@@ -1,19 +1,20 @@
-var PlayerStates;
-(function (PlayerStates) {
-    PlayerStates[PlayerStates["Paused"] = 0] = "Paused";
-    PlayerStates[PlayerStates["Playing"] = 1] = "Playing";
-})(PlayerStates || (PlayerStates = {}));
+var particles = [];
 var selectedTrack = -1;
 var list = document.getElementsByTagName("li");
 var header = document.getElementById("header");
 var credits = document.getElementById("credit");
 var musicbox = document.getElementById("MusicBox");
 var canvas = document.getElementById("canvas");
+var body = document.body;
+var waitingAudio = new Audio("static/audio/collab/Waiting.ogg");
+// const buttonAudio = new Audio("static/audio/collab/Brr.oggc")
 if (list != null) {
     var _loop_1 = function (i) {
         var item = list.item(i);
-        if (item != null) {
+        if (item != null && musicbox != null) {
             item.addEventListener("click", function (event) {
+                musicbox.style.filter = "none";
+                waitingAudio.pause();
                 var itemElement = item;
                 if (selectedTrack != -1) {
                     var lastElement = list.item(selectedTrack);
@@ -72,19 +73,65 @@ else {
 }
 if (canvas instanceof HTMLCanvasElement) {
     var cv = canvas.getContext("2d");
-    if (cv != null) {
+    if (cv != null && musicbox != null) {
+        body.addEventListener("click", function (event) {
+            particles.push({
+                x: event.x,
+                y: event.y
+            });
+        });
+        canvas.width = body.scrollWidth;
+        canvas.height = body.scrollHeight;
         switch (selectedTrack) {
             default:
+                musicbox.style.filter = "grayscale(100)";
+                waitingAudio.play();
                 requestAnimationFrame(noSelection);
                 break;
             //-----------
             case 1:
-                requestAnimationFrame(santaClausIsCominToTown);
                 break;
         }
     }
+    else {
+        console.log("prob body");
+    }
+}
+else {
+    console.log("Is body null?");
 }
 function noSelection() {
+    console.log("ANIMATION REQUESTED");
+    if (canvas instanceof HTMLCanvasElement) {
+        var cv_1 = canvas.getContext("2d");
+        if (cv_1 != null) {
+            cv_1.globalCompositeOperation = "destination-over";
+            cv_1.translate(0, 0);
+            cv_1.clearRect(0, 0, canvas.width, canvas.height); // clear canvas
+            cv_1.save();
+            // cv.fillRect(0,0,canvas.width,canvas.height);
+            particles.forEach(function (item, index) {
+                console.log("INDEX:" + index);
+                var num = Math.floor(Math.random() * 11);
+                cv_1.fillStyle = "white";
+                cv_1.beginPath();
+                cv_1.ellipse(item.x, item.y, 2, 2, 0, 0, 360, false);
+                cv_1.fill();
+                if (num % 2) {
+                    item.x += 2;
+                }
+                else {
+                    item.x -= 2;
+                }
+                item.y += 2;
+                if (item.y > canvas.height) {
+                    particles.splice(index, 1);
+                }
+            });
+            cv_1.restore();
+        }
+    }
+    window.requestAnimationFrame(noSelection);
 }
 function santaClausIsCominToTown() {
 }

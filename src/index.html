@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <title>Sam Rivero Luna</title>
-<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"></script>
 <link href="static/css/global.css" rel="stylesheet">
 
 <body>
+
+<div id="statusline">
+    <p id="left">December</p>
+    <p id="middle">**</p>
+    <p id="right"> \\ </p>
+</div>
 <nav>
+
     <div class="inner">
         <img alt="Lunarpenguin logo; An image of a penguin on the moon" src="static/images/Theme/LunarPenguin-Plain%202.svg" width="96"/>
         <div class="NewsBox">
@@ -28,21 +34,50 @@
         </div>
     </div>
 </nav>
-<div id="statusline">
-    <p id="date">March</p>
-    <p id="statmessage">Waiting for libcosmic rebase to continue working on the Nova Next branch. Also more midterms coming so im pretty busy</p>
-    <p id="stat"> \novamusic\ </p>
-</div>
+
 
 <main>
 
+<!--    <div class="section-header" id="Featured">-->
+<!--        <h1>Featured Projects</h1>-->
+<!--    </div>-->
+<!--    <div class="section">-->
+
+<!--    </div>-->
+
+
     <div class="section-header" id="Programming">
-        <h1>Programming Projects</h1>
+        <h1>Programming</h1>
     </div>
     <div class="section">
+
+        <div class="proj-box" id="PGDMCC">
+            <div class="area-header">
+                <div class="a">
+                    <h2>PGDMCC</h2>
+                    <a href="https://modrinth.com/project/GBodcocn"><span>More Info...</span></a>
+                </div>
+
+
+                <span>[Java] --------------------- </span>
+            </div>
+            <hr>
+            <div class="area-body">
+                <div>
+                    <p>CC Support for Create: Power Grid constant speed motors.</p>
+                </div>
+                <img src="static/images/PGDMCC/example.png" width="500" height="250">
+            </div>
+        </div>
+
         <div class="proj-box" id="NovaMusic">
             <div class="area-header">
-                <h2>Nova Music</h2>
+                <div class="a">
+                    <h2>Nova Music</h2>
+                    <a href="https://flathub.org/en/apps/dev.lunarsrl.NovaMusic"><span>More Info...</span></a>
+                </div>
+
+
                 <span>[Rust] --------------------- </span>
             </div>
             <hr>
@@ -83,10 +118,7 @@
                 <img src="static/images/Dotfiles/Dotfiles25.png" width="500">
             </div>
         </div>
-
     </div>
-
-
 </main>
 
 <script src="static/compiled/index.js"></script>

@@ -1,0 +1,16 @@
+main #nova-brand{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+
+#nova-brand {
+    background: #04a5e5;
+}
+
+#nova-brand *{
+    margin: 0rem 1rem 0rem 1rem;
+}
+
+

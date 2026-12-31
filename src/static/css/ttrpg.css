@@ -1,0 +1,29 @@
+.genbox {
+    display: flex;
+    justify-content: end;
+}
+
+nav .inner .genbox {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+}
+nav .label_widget {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+}
+.label_widget input, .label_widget select {
+    width: 8rem;
+    margin-left: 1rem;
+}
+
+.points .label_widget{
+    display: flex;
+    align-items: center;
+    justify-content:center;
+}
+
+.points .cost {
+    margin: 0 0 0 2rem;
+}

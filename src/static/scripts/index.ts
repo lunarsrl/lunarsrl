@@ -7,10 +7,9 @@ enum TitleStates {
 
 let nav_title = document.getElementById("title");
 let state = TitleStates.Name;
-
-
 if (nav_title != null) {
     nav_title.addEventListener("mouseover", (event: MouseEvent) => {
+
         switch (state.valueOf()) {
             case TitleStates.Name:
                 state = TitleStates.RealName;

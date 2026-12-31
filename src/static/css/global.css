@@ -2,10 +2,16 @@ body {
     font-family: "Fira Code", monospace;
     font-size: 16px;
     background: #eff1f5;
+    margin: 0;
+}
+
+hr {
+    border: black solid 1;
 }
 
 nav {
-    font-family: "Liberation Serif", sans-serif;
+    font-family: "IBM Plex Serif Medm";
+    font-weight: normal;
     border-top: #04a5e5 2px solid;
     border-bottom: #04a5e5 2px solid;
 }
@@ -54,11 +60,6 @@ nav .HeaderBox {
     letter-spacing: 2px;
     align-items: center;
 }
-
-#statusline * {margin:0px;}
-#date {color: red;}
-#statmessage {color: blue;}
-#stat {color:green;}
 
 
 
@@ -128,7 +129,7 @@ nav .HeaderBox {
 }
 
 .proj-box {
-    background: red;
+    background: DarkGrey;
     padding: 1.5rem;
     margin: 2rem 2rem 0 0;
     max-width: 500px;
@@ -146,17 +147,33 @@ nav .HeaderBox {
 }
 
 #statusline {
-    display: flex;
+    border-bottom: #04a5e5 1px solid;
+    padding: 2px;
+}
+#statusline * {
+    margin:0px;
+}
+#left {color: red; text-align: start; display: flex;}
+
+
+#left a:visited {color: red}
+#left a:hover {color: darkred}
+#middle {color: blue; text-align: center}
+#right {color:green; text-align: right}
+
+#statusline {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto;
     justify-content: space-between;
+    background: lightgrey;
 }
 
-#statusline *{
-
+#statusline p{
     padding-left: .5rem;
     padding-right: .5rem;
     font-size: 14px;
 }
-
 
 #NovaMusic {
     background: #04a5e5;
@@ -168,6 +185,14 @@ nav .HeaderBox {
 
 #Dotfiles {
     background: #e64553;
+}
+
+#TTRPG {
+    background: #dd7878;
+}
+
+#PGDMCC {
+    background: #8839ef;
 }
 
 .area-header h2 {
